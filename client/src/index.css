@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f4f5f3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
+  }
+}

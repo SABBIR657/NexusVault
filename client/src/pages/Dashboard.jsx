@@ -1,32 +1,47 @@
+import { Link } from "react-router-dom";
+import { Package, Boxes } from "lucide-react";
+import AppLayout from "../components/AppLayout";
 import useAuthStore from "../store/authStore";
-import { useNavigate } from "react-router-dom";
 
 export default function Dashboard() {
-  const { user, logout } = useAuthStore();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
+  const { user } = useAuthStore();
 
   return (
-    <div className="p-8">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-800">
-          Inventory Dashboard
-        </h1>
-        <button
-          onClick={handleLogout}
-          className="rounded bg-red-600 px-3 py-1.5 text-sm text-white hover:bg-red-700"
-        >
-          Logout
-        </button>
-      </div>
-      <p className="mt-2 text-slate-500">
-        Logged in as <span className="font-medium">{user?.name}</span> (
-        {user?.role})
+    <AppLayout title="Dashboard">
+      <p className="mb-6 text-sm text-muted">
+        Welcome back, <span className="font-medium text-ink">{user?.name}</span>
+        . Here's a quick way into your data.
       </p>
-    </div>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <Link
+          to="/products"
+          className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition hover:border-signal"
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-md bg-signal/10 text-signal-dark">
+            <Package size={20} />
+          </div>
+          <div>
+            <p className="font-medium text-ink">Products</p>
+            <p className="text-sm text-muted">
+              Browse and search the catalogue
+            </p>
+          </div>
+        </Link>
+
+        <Link
+          to="/stock"
+          className="flex items-center gap-4 rounded-lg border border-line bg-white p-5 transition hover:border-signal"
+        >
+          <div className="flex h-11 w-11 items-center justify-center rounded-md bg-signal/10 text-signal-dark">
+            <Boxes size={20} />
+          </div>
+          <div>
+            <p className="font-medium text-ink">Stock</p>
+            <p className="text-sm text-muted">Check levels across warehouses</p>
+          </div>
+        </Link>
+      </div>
+    </AppLayout>
   );
 }
