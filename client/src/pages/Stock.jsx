@@ -1,63 +1,37 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import AppLayout from "../components/AppLayout";
 import Pagination from "../components/Pagination";
 import StatusBadge from "../components/StatusBadge";
-import { fetchStock } from "../api/stockApi";
-import { fetchWarehouses } from "../api/warehouseApi";
+import { useStockQuery } from "../hooks/useStock";
+import { useWarehousesQuery } from "../hooks/useWarehouses";
 
 export default function Stock() {
-  const [stock, setStock] = useState([]);
-  const [warehouses, setWarehouses] = useState([]);
+  const [page, setPage] = useState(1);
   const [warehouseFilter, setWarehouseFilter] = useState("");
-  const [pagination, setPagination] = useState({
-    page: 1,
-    totalPages: 1,
-    total: 0,
+
+  const { data: warehouses } = useWarehousesQuery();
+  const { data, isLoading, isError, error } = useStockQuery({
+    page,
+    limit: 10,
+    ...(warehouseFilter && { warehouse: warehouseFilter }),
   });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    fetchWarehouses()
-      .then(setWarehouses)
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    loadStock(1);
-  }, [warehouseFilter]);
-
-  const loadStock = async (page) => {
-    setLoading(true);
-    setError("");
-    try {
-      const params = { page, limit: 10 };
-      if (warehouseFilter) params.warehouse = warehouseFilter;
-
-      const res = await fetchStock(params);
-      setStock(res.data);
-      setPagination(res.pagination);
-    } catch (err) {
-      setError(err.response?.data?.message || "Failed to load stock");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const isLow = (row) => row.quantity <= (row.product?.reorderPoint ?? 0);
 
   return (
     <AppLayout title="Stock">
       <div className="rounded-lg border border-line bg-white">
-        {/* Toolbar */}
         <div className="flex items-center justify-between border-b border-line p-4">
           <select
             value={warehouseFilter}
-            onChange={(e) => setWarehouseFilter(e.target.value)}
+            onChange={(e) => {
+              setWarehouseFilter(e.target.value);
+              setPage(1);
+            }}
             className="rounded-md border border-line px-3 py-2 text-sm text-ink outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/20"
           >
             <option value="">All warehouses</option>
-            {warehouses.map((w) => (
+            {warehouses?.map((w) => (
               <option key={w._id} value={w._id}>
                 {w.name}
               </option>
@@ -66,12 +40,13 @@ export default function Stock() {
           <p className="text-xs text-muted">Sorted by lowest quantity first</p>
         </div>
 
-        {/* Table */}
-        {loading ? (
+        {isLoading ? (
           <p className="p-8 text-center text-sm text-muted">Loading stock…</p>
-        ) : error ? (
-          <p className="p-8 text-center text-sm text-stock-down">{error}</p>
-        ) : stock.length === 0 ? (
+        ) : isError ? (
+          <p className="p-8 text-center text-sm text-stock-down">
+            {error?.response?.data?.message || "Failed to load stock"}
+          </p>
+        ) : data.data.length === 0 ? (
           <p className="p-8 text-center text-sm text-muted">
             No stock records match your filters.
           </p>
@@ -88,7 +63,7 @@ export default function Stock() {
               </tr>
             </thead>
             <tbody>
-              {stock.map((row) => (
+              {data.data.map((row) => (
                 <tr
                   key={row._id}
                   className="border-b border-line last:border-0 hover:bg-gray-50"
@@ -119,12 +94,14 @@ export default function Stock() {
           </table>
         )}
 
-        <Pagination
-          page={pagination.page}
-          totalPages={pagination.totalPages}
-          total={pagination.total}
-          onPageChange={loadStock}
-        />
+        {data && (
+          <Pagination
+            page={data.pagination.page}
+            totalPages={data.pagination.totalPages}
+            total={data.pagination.total}
+            onPageChange={setPage}
+          />
+        )}
       </div>
     </AppLayout>
   );

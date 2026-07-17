@@ -1,96 +1,93 @@
-import { useEffect, useState } from "react";
-import { Search } from "lucide-react";
+import { useState } from "react";
+import { Search, Plus } from "lucide-react";
 import AppLayout from "../components/AppLayout";
 import Pagination from "../components/Pagination";
 import StatusBadge from "../components/StatusBadge";
-import { fetchProducts } from "../api/productApi";
-import { fetchCategories } from "../api/categoryApi";
+import ProductFormModal from "../components/ProductFormModal";
+import { useProductsQuery } from "../hooks/useProducts";
+import { useCategoriesQuery } from "../hooks/useCategories";
+import useAuthStore from "../store/authStore";
+
+const CAN_MANAGE_PRODUCTS = ["super_admin", "inventory_manager"];
 
 export default function Products() {
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [pagination, setPagination] = useState({
-    page: 1,
-    totalPages: 1,
-    total: 0,
-  });
+  const { user } = useAuthStore();
+  const canManage = CAN_MANAGE_PRODUCTS.includes(user?.role);
+
+  const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [showModal, setShowModal] = useState(false);
 
-  useEffect(() => {
-    fetchCategories()
-      .then(setCategories)
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      loadProducts(1);
-    }, 300); // debounce search so we're not firing a request on every keystroke
-    return () => clearTimeout(timeout);
-  }, [search, categoryFilter]);
-
-  const loadProducts = async (page) => {
-    setLoading(true);
-    setError("");
-    try {
-      const params = { page, limit: 10 };
-      if (search) params.search = search;
-      if (categoryFilter) params.category = categoryFilter;
-
-      const res = await fetchProducts(params);
-      setProducts(res.data);
-      setPagination(res.pagination);
-    } catch (err) {
-      setError(err.response?.data?.message || "Failed to load products");
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { data: categories } = useCategoriesQuery();
+  const { data, isLoading, isError, error } = useProductsQuery({
+    page,
+    limit: 10,
+    ...(search && { search }),
+    ...(categoryFilter && { category: categoryFilter }),
+  });
 
   return (
     <AppLayout title="Products">
       <div className="rounded-lg border border-line bg-white">
         {/* Toolbar */}
         <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative w-full max-w-xs">
-            <Search
-              size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted"
-            />
-            <input
-              type="text"
-              placeholder="Search by name or SKU…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-md border border-line py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/20"
-            />
+          <div className="flex flex-1 flex-col gap-3 sm:flex-row">
+            <div className="relative w-full max-w-xs">
+              <Search
+                size={16}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+              />
+              <input
+                type="text"
+                placeholder="Search by name or SKU…"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+                className="w-full rounded-md border border-line py-2 pl-9 pr-3 text-sm text-ink outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/20"
+              />
+            </div>
+
+            <select
+              value={categoryFilter}
+              onChange={(e) => {
+                setCategoryFilter(e.target.value);
+                setPage(1);
+              }}
+              className="rounded-md border border-line px-3 py-2 text-sm text-ink outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/20"
+            >
+              <option value="">All categories</option>
+              {categories?.map((c) => (
+                <option key={c._id} value={c._id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
           </div>
 
-          <select
-            value={categoryFilter}
-            onChange={(e) => setCategoryFilter(e.target.value)}
-            className="rounded-md border border-line px-3 py-2 text-sm text-ink outline-none transition focus:border-signal focus:ring-2 focus:ring-signal/20"
-          >
-            <option value="">All categories</option>
-            {categories.map((c) => (
-              <option key={c._id} value={c._id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
+          {canManage && (
+            <button
+              onClick={() => setShowModal(true)}
+              className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md bg-ink px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-ink/90"
+            >
+              <Plus size={16} />
+              Add product
+            </button>
+          )}
         </div>
 
         {/* Table */}
-        {loading ? (
+        {isLoading ? (
           <p className="p-8 text-center text-sm text-muted">
             Loading products…
           </p>
-        ) : error ? (
-          <p className="p-8 text-center text-sm text-stock-down">{error}</p>
-        ) : products.length === 0 ? (
+        ) : isError ? (
+          <p className="p-8 text-center text-sm text-stock-down">
+            {error?.response?.data?.message || "Failed to load products"}
+          </p>
+        ) : data.data.length === 0 ? (
           <p className="p-8 text-center text-sm text-muted">
             No products match your filters.
           </p>
@@ -108,7 +105,7 @@ export default function Products() {
               </tr>
             </thead>
             <tbody>
-              {products.map((p) => (
+              {data.data.map((p) => (
                 <tr
                   key={p._id}
                   className="border-b border-line last:border-0 hover:bg-gray-50"
@@ -140,13 +137,17 @@ export default function Products() {
           </table>
         )}
 
-        <Pagination
-          page={pagination.page}
-          totalPages={pagination.totalPages}
-          total={pagination.total}
-          onPageChange={loadProducts}
-        />
+        {data && (
+          <Pagination
+            page={data.pagination.page}
+            totalPages={data.pagination.totalPages}
+            total={data.pagination.total}
+            onPageChange={setPage}
+          />
+        )}
       </div>
+
+      {showModal && <ProductFormModal onClose={() => setShowModal(false)} />}
     </AppLayout>
   );
 }
