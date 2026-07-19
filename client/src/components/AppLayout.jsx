@@ -1,11 +1,18 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { LayoutDashboard, Package, Boxes, LogOut } from "lucide-react";
+import {
+  LayoutDashboard,
+  Package,
+  Boxes,
+  LogOut,
+  ClipboardList,
+} from "lucide-react";
 import useAuthStore from "../store/authStore";
 
 const NAV_ITEMS = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
   { to: "/products", label: "Products", icon: Package },
   { to: "/stock", label: "Stock", icon: Boxes },
+  { to: "/purchase-orders", label: "Purchase Orders", icon: ClipboardList },
 ];
 
 export default function AppLayout({ title, children }) {
@@ -40,8 +47,8 @@ export default function AppLayout({ title, children }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? "bg-white/10 text-white"
-                      : "text-mutedDark hover:bg-white/5 hover:text-white"
+                      ? "bg-white/10 text-blue-800"
+                      : "text-mutedDark hover:bg-white/5 hover:text-blue-500"
                   }`
                 }
               >
@@ -54,7 +61,7 @@ export default function AppLayout({ title, children }) {
 
         <div className="border-t border-white/10 p-4">
           <div className="mb-3 px-2">
-            <p className="truncate text-sm font-medium text-white">
+            <p className="truncate text-sm font-medium text-blue-500">
               {user?.name}
             </p>
             <p className="text-xs capitalize text-mutedDark">
@@ -63,7 +70,7 @@ export default function AppLayout({ title, children }) {
           </div>
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-mutedDark transition hover:bg-white/5 hover:text-white"
+            className="flex w-full bg-red-500  items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-mutedDark transition hover:bg-red-300 hover:text-white "
           >
             <LogOut size={16} />
             Log out

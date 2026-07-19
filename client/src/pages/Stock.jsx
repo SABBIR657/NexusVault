@@ -1,13 +1,25 @@
 import { useState } from "react";
+import { ArrowLeftRight } from "lucide-react";
 import AppLayout from "../components/AppLayout";
 import Pagination from "../components/Pagination";
 import StatusBadge from "../components/StatusBadge";
+import StockMovementModal from "../components/StockMovementModal";
 import { useStockQuery } from "../hooks/useStock";
 import { useWarehousesQuery } from "../hooks/useWarehouses";
+import useStockSocket from "../hooks/useStockSocket";
+import useAuthStore from "../store/authStore";
+
+const CAN_MOVE_STOCK = ["super_admin", "inventory_manager", "warehouse_staff"];
 
 export default function Stock() {
+  useStockSocket(); // live updates across tabs
+
+  const { user } = useAuthStore();
+  const canMove = CAN_MOVE_STOCK.includes(user?.role);
+
   const [page, setPage] = useState(1);
   const [warehouseFilter, setWarehouseFilter] = useState("");
+  const [movingRow, setMovingRow] = useState(null); // { productId, productName } or null
 
   const { data: warehouses } = useWarehousesQuery();
   const { data, isLoading, isError, error } = useStockQuery({
@@ -60,6 +72,7 @@ export default function Stock() {
                 <th className="px-5 py-3 font-medium">Quantity</th>
                 <th className="px-5 py-3 font-medium">Reorder Pt.</th>
                 <th className="px-5 py-3 font-medium">Status</th>
+                {canMove && <th className="px-5 py-3 font-medium"></th>}
               </tr>
             </thead>
             <tbody>
@@ -88,6 +101,22 @@ export default function Stock() {
                       {isLow(row) ? "Low Stock" : "OK"}
                     </StatusBadge>
                   </td>
+                  {canMove && (
+                    <td className="px-5 py-3">
+                      <button
+                        onClick={() =>
+                          setMovingRow({
+                            productId: row.product?._id,
+                            productName: row.product?.name,
+                          })
+                        }
+                        className="flex items-center gap-1 rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink transition hover:border-signal"
+                      >
+                        <ArrowLeftRight size={13} />
+                        Move
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -103,6 +132,14 @@ export default function Stock() {
           />
         )}
       </div>
+
+      {movingRow && (
+        <StockMovementModal
+          productId={movingRow.productId}
+          productName={movingRow.productName}
+          onClose={() => setMovingRow(null)}
+        />
+      )}
     </AppLayout>
   );
 }
