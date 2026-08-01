@@ -7,6 +7,9 @@ import ProductFormModal from "../components/ProductFormModal";
 import { useProductsQuery } from "../hooks/useProducts";
 import { useCategoriesQuery } from "../hooks/useCategories";
 import useAuthStore from "../store/authStore";
+import { scanProductAnomalies } from "../api/alertApi";
+import ReorderSuggestionModal from "../components/ReorderSuggestionModal";
+import toast from "react-hot-toast";
 
 const CAN_MANAGE_PRODUCTS = ["super_admin", "inventory_manager"];
 
@@ -18,6 +21,33 @@ export default function Products() {
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [showModal, setShowModal] = useState(false);
+  const [reorderProductId, setReorderProductId] = useState(null);
+  const [scanningId, setScanningId] = useState(null);
+
+  const handleScanAnomalies = async (productId) => {
+    setScanningId(productId);
+    try {
+      const result = await scanProductAnomalies(productId);
+      if (result.newAlertsCreated > 0) {
+        toast.success(
+          `Scan complete — ${result.newAlertsCreated} new alert(s) created (${result.flagged} flagged out of ${result.scanned} transactions checked)`,
+        );
+      } else if (result.flagged > 0) {
+        toast(
+          `Scan complete — ${result.flagged} anomaly already flagged previously, no new alerts`,
+          { icon: "ℹ️" },
+        );
+      } else {
+        toast.success(
+          `Scan complete — no anomalies found (${result.scanned} transactions checked)`,
+        );
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || "Anomaly scan failed");
+    } finally {
+      setScanningId(null);
+    }
+  };
 
   const { data: categories } = useCategoriesQuery();
   const { data, isLoading, isError, error } = useProductsQuery({
@@ -102,6 +132,7 @@ export default function Products() {
                 <th className="px-5 py-3 font-medium">Price</th>
                 <th className="px-5 py-3 font-medium">Reorder Pt.</th>
                 <th className="px-5 py-3 font-medium">Status</th>
+                <th className="px-5 py-3 font-medium">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -131,6 +162,27 @@ export default function Products() {
                       {p.isActive ? "Active" : "Inactive"}
                     </StatusBadge>
                   </td>
+                  <td className="px-5 py-3">
+                    {canManage && (
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => setReorderProductId(p._id)}
+                          className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink transition hover:border-signal"
+                        >
+                          Suggest reorder
+                        </button>
+                        <button
+                          onClick={() => handleScanAnomalies(p._id)}
+                          disabled={scanningId === p._id}
+                          className="rounded-md border border-line px-2.5 py-1 text-xs font-medium text-ink transition hover:border-signal disabled:opacity-50"
+                        >
+                          {scanningId === p._id
+                            ? "Scanning…"
+                            : "Scan anomalies"}
+                        </button>
+                      </div>
+                    )}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -148,6 +200,12 @@ export default function Products() {
       </div>
 
       {showModal && <ProductFormModal onClose={() => setShowModal(false)} />}
+      {reorderProductId && (
+        <ReorderSuggestionModal
+          productId={reorderProductId}
+          onClose={() => setReorderProductId(null)}
+        />
+      )}
     </AppLayout>
   );
 }

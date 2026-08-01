@@ -42,6 +42,12 @@ app.use("/api/products", require("./routes/productRoutes"));
 app.use("/api/stock", require("./routes/stockRoutes"));
 app.use("/api/transactions", require("./routes/transactionRoutes"));
 app.use("/api/purchase-orders", require("./routes/purchaseOrderRoutes"));
+app.use("/api/forecast", require("./routes/forecastRoutes"));
+app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api/alerts", require("./routes/alertRoutes"));
+app.use("/api/analytics", require("./routes/analyticsRoutes"));
+app.use("/api/reports", require("./routes/reportRoutes"));
+app.use("/api/reorder", require("./routes/reorderRoutes"));
 
 app.use(notFound);
 app.use(errorHandler);

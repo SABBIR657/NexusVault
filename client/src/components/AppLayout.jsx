@@ -5,6 +5,10 @@ import {
   Boxes,
   LogOut,
   ClipboardList,
+  TrendingUp,
+  Bell,
+  BarChart3,
+  Users as UsersIcon,
 } from "lucide-react";
 import useAuthStore from "../store/authStore";
 
@@ -13,10 +17,18 @@ const NAV_ITEMS = [
   { to: "/products", label: "Products", icon: Package },
   { to: "/stock", label: "Stock", icon: Boxes },
   { to: "/purchase-orders", label: "Purchase Orders", icon: ClipboardList },
+  { to: "/forecast", label: "Forecast", icon: TrendingUp },
+  { to: "/alerts", label: "Alerts", icon: Bell },
+  { to: "/reports", label: "Reports", icon: BarChart3 },
+  { to: "/users", label: "All Users", icon: UsersIcon, roles: ["super_admin"] },
 ];
 
 export default function AppLayout({ title, children }) {
   const { user, logout } = useAuthStore();
+  const visibleNavItems = NAV_ITEMS.filter(
+    (item) => !item.roles || item.roles.includes(user?.role),
+  );
+
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -39,7 +51,7 @@ export default function AppLayout({ title, children }) {
           </div>
 
           <nav className="mt-4 flex flex-col gap-1 px-3">
-            {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+            {visibleNavItems.map(({ to, label, icon: Icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
