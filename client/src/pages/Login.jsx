@@ -37,7 +37,13 @@ export default function Login() {
       title="Sign in"
       subtitle="Welcome back — let's check on your stock."
     >
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") e.preventDefault();
+        }}
+        className="space-y-4"
+      >
         {error && (
           <div className="rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-stock-down">
             {error}
@@ -77,13 +83,13 @@ export default function Login() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-md bg-ink py-2.5 text-sm font-medium text-white transition hover:bg-ink/90 disabled:opacity-50"
+          className="w-full rounded-md bg-gray-400 py-2.5 text-xl font-medium text-blue-700 transition hover:bg-ink/90 disabled:opacity-50"
         >
           {loading ? "Signing in…" : "Sign in"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-ink/50">
+      {/* <p className="mt-6 text-center text-sm text-ink/50">
         Don't have an account?{" "}
         <Link
           to="/signup"
@@ -91,7 +97,7 @@ export default function Login() {
         >
           Create one
         </Link>
-      </p>
+      </p> */}
     </AuthLayout>
   );
 }
