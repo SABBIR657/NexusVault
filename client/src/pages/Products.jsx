@@ -132,7 +132,9 @@ export default function Products() {
                 <th className="px-5 py-3 font-medium">Price</th>
                 <th className="px-5 py-3 font-medium">Reorder Pt.</th>
                 <th className="px-5 py-3 font-medium">Status</th>
-                <th className="px-5 py-3 font-medium">Actions</th>
+                {canManage && (
+                  <th className="px-5 py-3 font-medium">Actions</th>
+                )}
               </tr>
             </thead>
             <tbody>
