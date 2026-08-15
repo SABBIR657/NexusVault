@@ -41,13 +41,13 @@ const COLUMNS = {
 const CSV_PATH = path.join(__dirname, "../data/retail_store_inventory.csv");
 
 // 👇 CHANGE THIS NUMBER to import more rows later (e.g. 1000, 20000, or Infinity for the whole file)
-const MAX_ROWS = 100;
+const MAX_ROWS = 4000;
 
 // How many transaction docs to buffer before writing to MongoDB in one batch.
 // With MAX_ROWS this small it barely matters — the final flush() after the loop
 // catches whatever's left — but bump this alongside MAX_ROWS once you scale up,
 // so you're not building one giant array in memory for a huge import.
-const BATCH_SIZE = 100;
+const BATCH_SIZE = 200;
 
 // In-memory maps so we only create each Category/Warehouse/Product once
 const categoryMap = new Map();
