@@ -1,0 +1,6 @@
+Date,Store ID,Product ID,Category,Region,Inventory Level,Units Sold,Units Ordered,Demand Forecast,Price,Discount,Weather Condition,Holiday/Promotion,Competitor Pricing,Seasonality,source_batch,original_csv_index
+"2022-02-10","S001","P0001","Clothing","South","311","237","102","229.08","89.58","5","Rainy","0","91.4","Spring","Week11_Mahin","4000"
+"2022-02-10","S001","P0002","Furniture","South","233","97","39","114.69","85.11","10","Sunny","0","86.03","Summer","Week11_Mahin","4001"
+"2022-02-10","S001","P0003","Clothing","South","79","30","33","20.65","23.85","15","Rainy","0","20.63","Winter","Week11_Mahin","4002"
+"2022-02-10","S001","P0004","Furniture","South","280","105","164","104.07","82.75","10","Snowy","1","86.69","Spring","Week11_Mahin","4003"
+"2022-02-10","S001","P0005","Groceries","West","64","11","148","7.52","66.24","5","Rainy","0","67.3","Autumn","Week11_Mahin","4004"
