@@ -1,0 +1,73 @@
+{
+  "member": "Abdullah Al Muzahid",
+  "tag": "Week11_Abdullah",
+  "generatedAt": "2026-08-26T09:34:41.062Z",
+  "patterns": [
+    {
+      "patternId": "Week11_Abdullah-P1",
+      "sku": "SKU-S001-P0011",
+      "productName": "Furniture Item P0011",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 109,
+      "predictedUnits": 111.14,
+      "squaredError": 4.58
+    },
+    {
+      "patternId": "Week11_Abdullah-P2",
+      "sku": "SKU-S001-P0012",
+      "productName": "Clothing Item P0012",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 252,
+      "predictedUnits": 87.34,
+      "squaredError": 27112.92
+    },
+    {
+      "patternId": "Week11_Abdullah-P3",
+      "sku": "SKU-S001-P0013",
+      "productName": "Toys Item P0013",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 205,
+      "predictedUnits": 91.3,
+      "squaredError": 12927.69
+    },
+    {
+      "patternId": "Week11_Abdullah-P4",
+      "sku": "SKU-S001-P0014",
+      "productName": "Clothing Item P0014",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 353,
+      "predictedUnits": 118.32,
+      "squaredError": 55074.7
+    },
+    {
+      "patternId": "Week11_Abdullah-P5",
+      "sku": "SKU-S001-P0015",
+      "productName": "Clothing Item P0015",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 34,
+      "predictedUnits": 83.15,
+      "squaredError": 2415.72
+    }
+  ],
+  "summary": {
+    "n": 5,
+    "sse": 97535.61,
+    "mse": 19507.12,
+    "rmse": 139.67
+  }
+}

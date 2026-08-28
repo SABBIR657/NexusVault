@@ -1,0 +1,73 @@
+{
+  "member": "Mahin Khan",
+  "tag": "Week11_Mahin",
+  "generatedAt": "2026-08-26T05:25:19.330Z",
+  "patterns": [
+    {
+      "patternId": "Week11_Mahin-P1",
+      "sku": "SKU-S001-P0001",
+      "productName": "Groceries Item P0001",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 237,
+      "predictedUnits": 121.97,
+      "squaredError": 13231.9
+    },
+    {
+      "patternId": "Week11_Mahin-P2",
+      "sku": "SKU-S001-P0002",
+      "productName": "Toys Item P0002",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 97,
+      "predictedUnits": 157.64,
+      "squaredError": 3677.21
+    },
+    {
+      "patternId": "Week11_Mahin-P3",
+      "sku": "SKU-S001-P0003",
+      "productName": "Toys Item P0003",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 30,
+      "predictedUnits": 153.2,
+      "squaredError": 15178.24
+    },
+    {
+      "patternId": "Week11_Mahin-P4",
+      "sku": "SKU-S001-P0004",
+      "productName": "Toys Item P0004",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 105,
+      "predictedUnits": 139.61,
+      "squaredError": 1197.85
+    },
+    {
+      "patternId": "Week11_Mahin-P5",
+      "sku": "SKU-S001-P0005",
+      "productName": "Electronics Item P0005",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 11,
+      "predictedUnits": 174.8,
+      "squaredError": 26830.44
+    }
+  ],
+  "summary": {
+    "n": 5,
+    "sse": 60115.64,
+    "mse": 12023.13,
+    "rmse": 109.65
+  }
+}

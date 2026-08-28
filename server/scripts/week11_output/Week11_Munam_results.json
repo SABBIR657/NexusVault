@@ -1,0 +1,73 @@
+{
+  "member": "Md Munam Kazi",
+  "tag": "Week11_Munam",
+  "generatedAt": "2026-08-26T09:33:51.569Z",
+  "patterns": [
+    {
+      "patternId": "Week11_Munam-P1",
+      "sku": "SKU-S001-P0006",
+      "productName": "Groceries Item P0006",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 489,
+      "predictedUnits": 109.37,
+      "squaredError": 144118.94
+    },
+    {
+      "patternId": "Week11_Munam-P2",
+      "sku": "SKU-S001-P0007",
+      "productName": "Furniture Item P0007",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 112,
+      "predictedUnits": 158.85,
+      "squaredError": 2194.92
+    },
+    {
+      "patternId": "Week11_Munam-P3",
+      "sku": "SKU-S001-P0008",
+      "productName": "Clothing Item P0008",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 95,
+      "predictedUnits": 136.03,
+      "squaredError": 1683.46
+    },
+    {
+      "patternId": "Week11_Munam-P4",
+      "sku": "SKU-S001-P0009",
+      "productName": "Electronics Item P0009",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 217,
+      "predictedUnits": 81.45,
+      "squaredError": 18373.8
+    },
+    {
+      "patternId": "Week11_Munam-P5",
+      "sku": "SKU-S001-P0010",
+      "productName": "Toys Item P0010",
+      "seriesEndDate": "2022-02-09",
+      "targetDate": "2022-02-10",
+      "horizonDays": 1,
+      "modelVersion": "arima",
+      "actualUnits": 40,
+      "predictedUnits": 102.31,
+      "squaredError": 3882.54
+    }
+  ],
+  "summary": {
+    "n": 5,
+    "sse": 170253.66,
+    "mse": 34050.73,
+    "rmse": 184.53
+  }
+}
